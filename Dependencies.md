@@ -9,4 +9,5 @@
 3. Multi-valued: multiple independent multi-valued attributes
                  example: product->
 
-4. Transitive: if college->location and location->year therefore, college->year
+4. Transitive: (partial dependency) 
+              if college->location and location->year therefore, college->year
