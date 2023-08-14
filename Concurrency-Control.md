@@ -9,3 +9,8 @@ States of Transcation (state transaction diagram)
 - failed state
 - terminated state
 
+Problems
+- dirty read problem (read write problem)
+- lost update problem (
+
+Concurrwncy control protocol
