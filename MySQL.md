@@ -4,6 +4,31 @@ SQL : Structured Query Language   -> ANSI / SQL : defines SQL standard
 MySQL: database management system software
 - example : oracle, MS-Access, Postgre, ect
 
+Data-types in MySQL
+-> numeric (tiny int -1 byte, small int -2 byte, medium int -3 byte, int -4 byte, big int -8 byte, float -.23 digits, double -.24 to 53 digits, decimal, bits)
+For example: tiny int -> 1 byte= 8 bits
+                         range: -2^(n-1) to 2^(n-1)-1 
+                                -2^(8-1) to 2^(8-1)-1
+                                -2^7 to 2^7-1
+                                -128 to 127
+Decimal is fixed length
+For example: col decimal(P,D) //P: precision (no. of significant digits) 1-65, D: decimal scale (no. of digits after decimal) 0-30 
+
+->string (char, varchar, tiny-text -255 chars, text-64KB, medium-text -16MB, long-text -4GB, binary, var-binary, tiny-BLOB, BLOB (binary large oblect), medium-BLOB, lONG-BLOB, ENUM, SET) 
+
+char (fixed length, non-binary)-> max 255 character, leading spaces are not removed(paded) in SQL
+varchar (variable length, non-binary)-> max 255 character, 
+        - stores values as 1-byte or 2-byte length prefix + actual data
+        - if a column requires <255 bytes, prefix is 1 byte
+        - if a column requires >255 bytes, prefix is 2 bytes
+
+-> Date and time (date, time, datetime, timestamp, year)
+
+   datetime -> YYYY-MM-DD HH-MM-SS  (1000-01-01 00-00-00 to 9999-12-31 23-59-59)
+   timestamp ->YYYY-MM-DD HH-MM-SS  (1970-01-01 00-00-00 to 2023-01-19 03-14-05)
+
+-> Spatial (to store geomatrical, geographical values, points, polygon, etc) 
+  
 QUERIES
 
 - Database
@@ -49,3 +74,25 @@ To create a table
  //col_constraints - primary key , foriegn key
  //storage_engine - myISAM 256 TB, InnoDB 64 TB supports ACID and transactions, MERGE, MEMORY, CSV
 
+ create table [IF NOT EXIST] books(
+              book_id INT AUTO_INCREMENT PRIMARY KEY,
+              title VARCHAR(255) NOT NULL,
+              publish_date DATE,
+              quantity TINYINT NOT NULL,
+              summary TEXT,
+              created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRETN_TIMESTAMP) ENGINR= InnoDB; 
+
+ create table [IF NOT EXIST] authors(
+              author_id INT AUTO_INCREMENT PRIMARY KEY,
+              author_name VARCHAR(255) NOT NULL,
+              author_country VARCHAR(255));
+
+ create table [IF NOT EXIST] books_desc(
+              book_id INT,
+              author_id INT,
+              price INT,
+              FOREIGN KEY (book_id) REFERENCES books (book_id) ON UPDATE RESTRICT ON DELETE CASCADE,
+              FOREIGN KEY (author_id) REFERENCES authors (author_id) ON UPDATE RESTRICT ON DELETE CASCADE);
+
+To display the structure of the table
+ describe table_name;
