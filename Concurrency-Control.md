@@ -13,4 +13,16 @@ Problems
 - dirty read problem (read write problem)
 - lost update problem (
 
-Concurrwncy control protocol
+Concurrency control protocol
+1. lock-based 
+  - shared lock (read lock)
+  - exclusive lock (write lock)
+
+two phase locking protocol
+- growing phase (lock cannot be released until transaction reaches the end of execution)
+- shrinking phase (all locks are released after transaction)
+
+strict two phase locking protocol (won't release lock until transaction comits)
+
+2. timestamp-based (time at which transaction enters a system)
+
