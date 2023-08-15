@@ -28,7 +28,33 @@ varchar (variable length, non-binary)-> max 255 character,
    timestamp ->YYYY-MM-DD HH-MM-SS  (1970-01-01 00-00-00 to 2023-01-19 03-14-05)
 
 -> Spatial (to store geomatrical, geographical values, points, polygon, etc) 
+
+FOREIGN KEY constraints:
+ foreign key (column_name)
+ reference parent table (column_name)
+ [ON DELETE reference_option]
+ [ON UPDATE reference_option)
+
+REFERENCE OPTIONS
+ restrict (by-default)
+ no action
+ cascade
+ set default
+ set null
   
+CLAUSE: (select / where)
+ where
+ select distict
+ order by
+ group by
+ and, or, in
+ between
+ like 
+ limit
+
+Aggrigate functions (GROUP BY clause)
+ MIN, MAX, SUM, AVG, COUNT;
+
 QUERIES
 
 - Database
@@ -67,6 +93,9 @@ To delete a database
 
 - Table
 
+To display all the tables present in the current database
+ show tables;
+
 To create a table 
  create table [IF NOT EXIST] table_name (col_name defination, col_name defination, table_constraints) ENGINE= storage_engine;  
  //by default engine= InnoDB
@@ -96,3 +125,62 @@ To create a table
 
 To display the structure of the table
  describe table_name;
+
+To insert values into the created table
+ INSERT into table_name (col1,col2,...) VALUES(v1,v2,...) , (v11,v12,...), .... ;
+
+ALTER TABLE
+To add a new column in an existing table
+ ALTER TABLE table_name ADD new_col_name col_defination [FIRST | AFTER col_name);      //by default added in the end of table
+ ALTER TABLE table_name ADD new_col_name col_defination [FIRST | AFTER col_name), ADD new_col_name col_def [FIRST | AFTER col_name];
+
+To modify a colum in an existing table
+ ALTER TABLE table_name MODIFY col_name col_def [FIRST | AFTER col_name];
+ ALTER TABLE table_name MODIFY col_name col_def [FIRST | AFTER col_name], col_name col_def [FIRST | AFTER col_name];
+
+To rename a column in an existing table
+ ALTER TABLE tablae_name CHANGE COLUMN pre_name new_name col_def;
+
+To update a record in table
+ UPDATE [LOW PRIORITY] [IGNORE] table_name column_name= expr;
+ UPDATE students name= "Bharat" where id= 15072023;  
+
+ORDER-BY clause (displaying records in ascending order of particular col)
+ SELECT book_name, author_name, price from books ORDER BY price;
+
+ORDER BY clause (displaying records in descending order of a particular col)
+ SELECT book_name, auther_name, price from books ORDER BY price DESC; 
+
+SELECT DISTINCE clause (unique records)
+ SELECT DISTINCT pub_language from books;
+
+AND clause
+ SELECT * from auther WHERE coumtru= "Finland" OR country= "Norway";
+
+OR clause
+ SELECT * from auther WHERE country= "India" AND state= "Karnataka";
+
+In clause
+ SELECT * from author WHERE country IN ("Norway", "Finland");
+
+BETWEEN
+ SELECT book_name, author, num_pages, language, price from books WHERE price BETWEEN 100 AND 350;
+
+LIMIT clause (first n rows)
+To display first n records
+ SELECT * from books LIMIT 5;
+
+To display n records from (m)th row
+ SELECT * from books LIMIT 5,5;
+
+To display the 5 most expensive books
+ SELECT * from books ORDER BY price DESC LIMIT 5;     //top 5
+ SELECT * from books ORDER BY price DESC LIMIT 0;     //1st highest
+ SELECT * from books ORDER BY price DESC LIMIT 1,1;   //2nd highest
+  
+  
+GROUP BY clause
+To COUNT the no. of records of a distinct col_vals
+ SELECT country, COUNT(*) count from authors GROUP BY country;
+ SELECT pub-language, COUNT(*) count from books GROUP BY pub_language;
+
