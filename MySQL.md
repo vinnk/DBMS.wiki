@@ -43,7 +43,8 @@ REFERENCE OPTIONS
  set null
   
 CLAUSE: (select / where)
- where
+ where                     //specify a condition for filtering records before groupping 
+ having                    //specify a condition for filtering records after groupping
  select distict
  order by
  group by
@@ -52,8 +53,22 @@ CLAUSE: (select / where)
  like 
  limit
 
+
 Aggrigate functions (GROUP BY clause)
  MIN, MAX, SUM, AVG, COUNT;
+
+JOINS (outer join is not available in MySQL)
+ inner join (common data bw two tables)
+ left join (all data of left table and common data of right table)         //even the left records with no common values in rigth will be displayed
+ right join (all data of right table and common data from the left table)  //even the right records with no common values in the left will be displayed
+ cross join (cartesian product)                                            //combinations of left table records with all the records of right table
+ self join (in same table)                    //displays multiple values of a col in relation to some other col -> INNER JOIN of same table
+ 
+OPERATORS
+ =, >, <
+ Exist (if the result of the sub-query exists in the left query only then display)
+ Not Exist 
+
 
 QUERIES
 
@@ -184,3 +199,32 @@ To COUNT the no. of records of a distinct col_vals
  SELECT country, COUNT(*) count from authors GROUP BY country;
  SELECT pub-language, COUNT(*) count from books GROUP BY pub_language;
 
+To find apply INNER JOIN bw two tables
+ SELECT t1.auther_id, t1.book_name, t2.auther_name from books t1 INNER JOIN authers t2 ON t1.aurther_id = t2.auther_id;
+
+To find the LEFT JOIN be two tables
+ SELECT t1.auther_id, t1.book_name, t2.susther_name from books t1 LEFT JOIN authors t2 ON t1.author_is = t2.auther_id;
+ //will also display the books of authers without any recors in right table
+
+To find the RIGHT JOIN bw two tables
+ SELECT t1.author_id, t1.book_name, t2.author_name from books t1 RIGHT JOIN authors t2 ON t1.auther_id = t2.auther_id;
+ //will also display the authors with no books as records in ledt table
+
+To find the CROSS JOIN be two tables
+  SELECT t1.author_id, t1.book_name, t2.author_name from books t1 CROSS JOIN authors t2;
+
+To find the self join (relation of values of a single col with respect to some other col
+ SELECT t1.country, t1.auther_name, t2.auther_name from authers t1 INNER JOIN authers t2 ON t1.country = t2.country;   //equate the relating col
+ SELECT t1.country, t1.auther_name, t2.auther_name from authers t1 INNER JOIN authers t2 ON t1.country = t2.country AND t1.country > t2.country; 
+ //eliminating the repeating record relations (due to left-right position switch in first case) 
+
+
+NESTED QUERY
+To display the book with max price
+ SELECT book_name, price from books WHERE price = (SELECT MAX(price) from books);
+
+To display all the books with price more than avg price
+ SELECT book_name, price from books WHERE price = (SELECT AVG(price) from books);
+
+To display all the books in french having price greater than avg price
+ SELECT book_name, pub_language, price frim books WHERE pub_language = french AND price > (SELECT AVG(price) from books); 
