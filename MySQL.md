@@ -228,3 +228,7 @@ To display all the books with price more than avg price
 
 To display all the books in french having price greater than avg price
  SELECT book_name, pub_language, price frim books WHERE pub_language = french AND price > (SELECT AVG(price) from books); 
+
+- Home work
+WINDOW FUNCTIONS
+IF-ELSE
