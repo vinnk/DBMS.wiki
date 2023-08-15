@@ -41,8 +41,11 @@ To delete a database
  drop database [IF EXIST] database_name;
 
 - Table
-create table [IF NOT EXIST] table_name (col_name defination, col_name defination, table_constraints) ENGINE= storage_engine;  //by sefault engine= inOdb  
-//col_name - data_type [NOT NULL] [DEFAULT VAL] [AUTO INCREMENT]
-//col_constraints - primary key , foriegn key
-//storage_engine - myISAM 256 TB, InnoDB 64 TB supports ACID and transactions, MERGE, MEMORY, CSV
+
+To create a table 
+ create table [IF NOT EXIST] table_name (col_name defination, col_name defination, table_constraints) ENGINE= storage_engine;  
+ //by default engine= InnoDB
+ //col_name - data_type [NOT NULL] [DEFAULT VAL] [AUTO INCREMENT]
+ //col_constraints - primary key , foriegn key
+ //storage_engine - myISAM 256 TB, InnoDB 64 TB supports ACID and transactions, MERGE, MEMORY, CSV
 
